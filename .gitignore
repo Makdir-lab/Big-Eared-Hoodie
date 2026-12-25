@@ -1,0 +1,5 @@
+.idea/
+desktop-pet/node_modules/
+desktop-pet/verify/
+desktop-pet/dist*/
+desktop-pet/build.log

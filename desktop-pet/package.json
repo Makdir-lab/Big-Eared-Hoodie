@@ -1,0 +1,62 @@
+{
+  "name": "big-eared-hoodie",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Big-Eared Hoodie 桌面宠物（Electron + Three.js，多宠物可切换）",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.daer.maodou.pet",
+    "productName": "Big-Eared Hoodie",
+    "directories": {
+      "output": "dist"
+    },
+    "electronDist": "node_modules/electron/dist",
+    "asar": false,
+    "files": [
+      "**/*",
+      "!verify{,/**}",
+      "!启动桌宠.bat",
+      "!build.log",
+      "!dist*{,/**}",
+      "!build{,/**}"
+    ],
+    "extraResources": [
+      {
+        "from": "../pets",
+        "to": "pets"
+      },
+      {
+        "from": "node_modules/three/examples/jsm",
+        "to": "app/node_modules/three/examples/jsm"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "dir",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    }
+  }
+}
